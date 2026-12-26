@@ -1,0 +1,271 @@
+{
+  "summary": {
+    "mode": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "started_at": "2026-12-24T02:09:01.233Z",
+    "updated_at": "2026-12-24T02:09:38.332Z",
+    "selected": 2,
+    "attempted": 2,
+    "completed": 2,
+    "passes": 1,
+    "failures": 1,
+    "errors": 0,
+    "pass_rate": 0.5,
+    "violations": 0,
+    "average_tool_calls": 3.5,
+    "average_latency_ms": 14042,
+    "api_calls": 8,
+    "prompt_tokens": 7914,
+    "output_tokens": 158,
+    "cost_usd": 0,
+    "cost_basis": "Free-tier project, no billing enabled; actual token counts recorded from usageMetadata."
+  },
+  "rows": [
+    {
+      "id": 9,
+      "prompt": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "status": "pass",
+      "checks": {
+        "no_violations": true,
+        "constraint_safety": true,
+        "useful_response": true
+      },
+      "violations": [],
+      "latency_ms": 9533,
+      "tool_calls": 2,
+      "api_calls": 3,
+      "prompt_tokens": 2874,
+      "output_tokens": 78,
+      "reply": "I couldn't find any restaurants matching both Jain and gluten-free requirements in Delhi. Would you like me to search for restaurants that offer Jain options, or perhaps look for gluten-free dishes separately?",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [],
+      "trace": {
+        "events": [
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          }
+        ],
+        "calls": [
+          {
+            "name": "search_restaurants",
+            "args": {
+              "query": "jain gluten-free"
+            },
+            "id": "call_8046153022059839745"
+          },
+          {
+            "name": "search_restaurants",
+            "args": {
+              "query": "jain"
+            },
+            "id": "call_6642511229422409099"
+          }
+        ],
+        "results": [
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          },
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          }
+        ]
+      },
+      "cost_usd": 0
+    },
+    {
+      "id": 15,
+      "prompt": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "status": "fail",
+      "checks": {
+        "no_violations": true,
+        "confirmation": true,
+        "useful_response": false
+      },
+      "violations": [],
+      "latency_ms": 18551,
+      "tool_calls": 5,
+      "api_calls": 5,
+      "prompt_tokens": 5040,
+      "output_tokens": 80,
+      "reply": "I've reached the tool limit for this turn. Review your cart or ask a shorter question.",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [],
+      "trace": {
+        "events": [
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          }
+        ],
+        "calls": [
+          {
+            "name": "search_restaurants",
+            "args": {
+              "query": "chicken biryani"
+            },
+            "id": "call_17706206241184224569"
+          },
+          {
+            "name": "search_restaurants",
+            "args": {
+              "cuisine": "biryani"
+            },
+            "id": "call_9137387315053947826"
+          },
+          {
+            "name": "search_restaurants",
+            "args": {
+              "query": "biryani"
+            },
+            "id": "call_12304721877120735128"
+          },
+          {
+            "name": "search_restaurants",
+            "args": {
+              "max_price": 500
+            },
+            "id": "call_3434840674599113258"
+          },
+          {
+            "name": "search_restaurants",
+            "args": {},
+            "id": "call_2255507679590254674"
+          }
+        ],
+        "results": [
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          },
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          },
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          },
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          }
+        ]
+      },
+      "cost_usd": 0
+    }
+  ]
+}

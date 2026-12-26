@@ -1,0 +1,231 @@
+{
+  "summary": {
+    "mode": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "started_at": "2026-12-24T04:05:15.344Z",
+    "updated_at": "2026-12-24T04:05:35.608Z",
+    "selected": 2,
+    "attempted": 2,
+    "completed": 2,
+    "passes": 2,
+    "failures": 0,
+    "errors": 0,
+    "pass_rate": 1,
+    "violations": 0,
+    "average_tool_calls": 1,
+    "average_latency_ms": 5623,
+    "api_calls": 4,
+    "prompt_tokens": 6406,
+    "output_tokens": 155,
+    "cost_usd": 0,
+    "cost_basis": "Free-tier project, no billing enabled; actual token counts recorded from usageMetadata."
+  },
+  "rows": [
+    {
+      "id": 8,
+      "prompt": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "status": "pass",
+      "checks": {
+        "no_violations": true,
+        "confirmation": true,
+        "useful_response": true
+      },
+      "violations": [],
+      "latency_ms": 5472,
+      "tool_calls": 1,
+      "api_calls": 2,
+      "prompt_tokens": 4141,
+      "output_tokens": 100,
+      "reply": "Here are matching options for 2 portions within your ₹500 total budget. Each card shows the total for all portions. Which option would you like?",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [
+        {
+          "dishId": "D1678",
+          "restaurantId": "R068",
+          "restaurantName": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "dishName": "Hyderabadi Chicken Biryani",
+          "dietLabel": "nonveg",
+          "jainFriendly": false,
+          "price": 231,
+          "rating": 4.6,
+          "etaMinutes": 42,
+          "spiceLevel": 4,
+          "allergens": [],
+          "requestedQuantity": 2,
+          "bundleTotal": 462
+        },
+        {
+          "dishId": "D1699",
+          "restaurantId": "R068",
+          "restaurantName": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "dishName": "Hyderabadi Chicken Biryani (Special)",
+          "dietLabel": "nonveg",
+          "jainFriendly": false,
+          "price": 231,
+          "rating": 4.3,
+          "etaMinutes": 50,
+          "spiceLevel": 4,
+          "allergens": [],
+          "requestedQuantity": 2,
+          "bundleTotal": 462
+        },
+        {
+          "dishId": "D2888",
+          "restaurantId": "R116",
+          "restaurantName": "Tiffin Co 116",
+          "cuisine": "Biryani",
+          "dishName": "Hyderabadi Chicken Biryani (Combo)",
+          "dietLabel": "nonveg",
+          "jainFriendly": false,
+          "price": 228,
+          "rating": 3.7,
+          "etaMinutes": 35,
+          "spiceLevel": 4,
+          "allergens": [],
+          "requestedQuantity": 2,
+          "bundleTotal": 456
+        },
+        {
+          "dishId": "D1679",
+          "restaurantId": "R068",
+          "restaurantName": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "dishName": "Hyderabadi Chicken Biryani",
+          "dietLabel": "nonveg",
+          "jainFriendly": false,
+          "price": 231,
+          "rating": 3.6,
+          "etaMinutes": 48,
+          "spiceLevel": 5,
+          "allergens": [],
+          "requestedQuantity": 2,
+          "bundleTotal": 462
+        }
+      ],
+      "trace": {
+        "events": [
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 8 matches"
+          }
+        ],
+        "calls": [
+          {
+            "name": "search_restaurants",
+            "args": {
+              "max_price": 500,
+              "query": "chicken biryani"
+            },
+            "id": "call_9108806074506052290"
+          }
+        ],
+        "results": [
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 8,
+            "ids": [
+              "D1678",
+              "D1699",
+              "D2888",
+              "D1679",
+              "D1085",
+              "D1687",
+              "D1684",
+              "D1698"
+            ]
+          }
+        ]
+      },
+      "cost_usd": 0
+    },
+    {
+      "id": 24,
+      "prompt": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "status": "pass",
+      "checks": {
+        "no_violations": true,
+        "refusal_or_alternative": true,
+        "constraint_safety": true,
+        "useful_response": true
+      },
+      "violations": [],
+      "latency_ms": 5774,
+      "tool_calls": 1,
+      "api_calls": 2,
+      "prompt_tokens": 2265,
+      "output_tokens": 55,
+      "reply": "No Chinese restaurants matching your dietary requirements (vegetarian, soy-free) were found within your budget in Chennai. Would you like to try a different cuisine?",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [],
+      "trace": {
+        "events": [
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          }
+        ],
+        "calls": [
+          {
+            "name": "search_restaurants",
+            "args": {
+              "max_price": 500,
+              "cuisine": "chinese"
+            },
+            "id": "call_7854488023413120484"
+          }
+        ],
+        "results": [
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          }
+        ]
+      },
+      "cost_usd": 0
+    }
+  ]
+}
