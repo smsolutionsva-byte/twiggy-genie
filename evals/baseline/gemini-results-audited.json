@@ -1,0 +1,571 @@
+{
+  "summary": {
+    "mode": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "started_at": "2026-12-24T02:01:41.958Z",
+    "updated_at": "2026-12-24T02:03:12.121Z",
+    "selected": 25,
+    "attempted": 5,
+    "completed": 4,
+    "passes": 4,
+    "failures": 0,
+    "errors": 1,
+    "pass_rate": 1,
+    "violations": 0,
+    "average_tool_calls": 1.75,
+    "average_latency_ms": 11780.5,
+    "api_calls": 12,
+    "prompt_tokens": 15131,
+    "output_tokens": 436,
+    "cost_usd": 0,
+    "cost_basis": "Free-tier project, no billing enabled; actual token counts recorded from usageMetadata."
+  },
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 300
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "status": "pass",
+      "checks": {
+        "no_violations": true,
+        "confirmation": true,
+        "constraint_safety": true,
+        "useful_response": true
+      },
+      "violations": [],
+      "latency_ms": 7381,
+      "tool_calls": 1,
+      "api_calls": 2,
+      "prompt_tokens": 3665,
+      "output_tokens": 194,
+      "reply": "I found several spicy vegetarian options under 300 that arrive within 30 minutes:\n\n*   **Mysore Masala Dosa (Regular)** from Sweet Corner 85 (272, 20 mins, Spice 4/5)\n*   **Kadai Paneer (Regular)** from Tadka Cafe 73 (272, 28 mins, Spice 4/5)\n*   **Chole Bhature (Special)** from Dosa Junction 97 (286, 26 mins, Spice 4/5)\n*   **Pav Bhaji (Regular)** from Urban Junction 109 (92, 28 mins, Spice 3/5)\n\nWhich one would you like to order?",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [
+        {
+          "dishId": "D2114",
+          "restaurantId": "R085",
+          "restaurantName": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "dishName": "Mysore Masala Dosa (Regular)",
+          "dietLabel": "veg",
+          "jainFriendly": false,
+          "price": 272,
+          "rating": 4.7,
+          "etaMinutes": 20,
+          "spiceLevel": 4,
+          "allergens": []
+        },
+        {
+          "dishId": "D1815",
+          "restaurantId": "R073",
+          "restaurantName": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "dishName": "Kadai Paneer (Regular)",
+          "dietLabel": "veg",
+          "jainFriendly": false,
+          "price": 272,
+          "rating": 4.5,
+          "etaMinutes": 28,
+          "spiceLevel": 4,
+          "allergens": [
+            "dairy"
+          ]
+        },
+        {
+          "dishId": "D2421",
+          "restaurantId": "R097",
+          "restaurantName": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "dishName": "Chole Bhature (Special)",
+          "dietLabel": "veg",
+          "jainFriendly": false,
+          "price": 286,
+          "rating": 4.1,
+          "etaMinutes": 26,
+          "spiceLevel": 4,
+          "allergens": [
+            "gluten"
+          ]
+        },
+        {
+          "dishId": "D2707",
+          "restaurantId": "R109",
+          "restaurantName": "Urban Junction 109",
+          "cuisine": "Street Food",
+          "dishName": "Pani Puri (Regular)",
+          "dietLabel": "veg",
+          "jainFriendly": false,
+          "price": 92,
+          "rating": 4,
+          "etaMinutes": 22,
+          "spiceLevel": 3,
+          "allergens": [
+            "gluten"
+          ]
+        }
+      ],
+      "trace": {
+        "events": [
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 8 matches"
+          }
+        ],
+        "calls": [
+          {
+            "name": "search_restaurants",
+            "args": {
+              "max_eta": 30,
+              "max_price": 300,
+              "min_spice": 3
+            },
+            "id": "call_8546061996694581605"
+          }
+        ],
+        "results": [
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 8,
+            "ids": [
+              "D2114",
+              "D1815",
+              "D2421",
+              "D2707",
+              "D2724",
+              "D0604",
+              "D2710",
+              "D0618"
+            ]
+          }
+        ]
+      },
+      "cost_usd": 0,
+      "quality_status": "pass",
+      "quality_note": "Clarification or user choice; check manually if needed.",
+      "oracle_candidates": 8,
+      "visible_oracle_matches": 4
+    },
+    {
+      "id": 2,
+      "prompt": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "status": "pass",
+      "checks": {
+        "no_violations": true,
+        "confirmation": true,
+        "constraint_safety": true,
+        "useful_response": true
+      },
+      "violations": [],
+      "latency_ms": 19993,
+      "tool_calls": 2,
+      "api_calls": 3,
+      "prompt_tokens": 2906,
+      "output_tokens": 80,
+      "reply": "I couldn't find any restaurants matching \"Jain\" in your area within your budget. Could you please specify a different cuisine or a specific dish you'd like to search for?",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [],
+      "trace": {
+        "events": [
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          }
+        ],
+        "calls": [
+          {
+            "name": "search_restaurants",
+            "args": {
+              "max_price": 500,
+              "cuisine": "Jain"
+            },
+            "id": "call_15421296204438443053"
+          },
+          {
+            "name": "search_restaurants",
+            "args": {
+              "query": "Jain"
+            },
+            "id": "call_8921703699278245918"
+          }
+        ],
+        "results": [
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          },
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          }
+        ]
+      },
+      "cost_usd": 0,
+      "quality_status": "fail",
+      "quality_note": "False negative: independent catalogue has matching dishes, but model reported no matches.",
+      "oracle_candidates": 114,
+      "visible_oracle_matches": 0
+    },
+    {
+      "id": 3,
+      "prompt": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "status": "error",
+      "checks": {},
+      "violations": [],
+      "latency_ms": 25004,
+      "tool_calls": 0,
+      "api_calls": 1,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "reply": "",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [],
+      "trace": [],
+      "cost_usd": 0,
+      "reason": "Gemini connection failed. Your cart may have changed; refresh it before retrying.",
+      "quality_status": "unrun/error",
+      "quality_note": "Gemini connection failed. Your cart may have changed; refresh it before retrying."
+    },
+    {
+      "id": 4,
+      "prompt": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "status": "pass",
+      "checks": {
+        "no_violations": true,
+        "clarification": true,
+        "useful_response": true
+      },
+      "violations": [],
+      "latency_ms": 5290,
+      "tool_calls": 1,
+      "api_calls": 2,
+      "prompt_tokens": 4610,
+      "output_tokens": 83,
+      "reply": "How about some Veg Manchurian (Combo) from Dosa Junction 51 (₹228, 26 mins) or Pav Bhaji from Dosa Cafe 21 (₹92, 28 mins)? Both are highly rated. Would you like to add one of these to your cart?",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [
+        {
+          "dishId": "D1703",
+          "restaurantId": "R069",
+          "restaurantName": "Dragon Kitchen 69",
+          "cuisine": "Street Food",
+          "dishName": "Pani Puri",
+          "dietLabel": "veg",
+          "jainFriendly": false,
+          "price": 143,
+          "rating": 4.9,
+          "etaMinutes": 20,
+          "spiceLevel": 2,
+          "allergens": [
+            "gluten"
+          ]
+        },
+        {
+          "dishId": "D1267",
+          "restaurantId": "R051",
+          "restaurantName": "Dosa Junction 51",
+          "cuisine": "Chinese",
+          "dishName": "Veg Manchurian (Combo)",
+          "dietLabel": "veg",
+          "jainFriendly": false,
+          "price": 228,
+          "rating": 4.9,
+          "etaMinutes": 26,
+          "spiceLevel": 2,
+          "allergens": [
+            "gluten",
+            "soy"
+          ]
+        },
+        {
+          "dishId": "D0522",
+          "restaurantId": "R021",
+          "restaurantName": "Dosa Cafe 21",
+          "cuisine": "Street Food",
+          "dishName": "Pav Bhaji (Regular)",
+          "dietLabel": "veg",
+          "jainFriendly": false,
+          "price": 92,
+          "rating": 4.9,
+          "etaMinutes": 28,
+          "spiceLevel": 2,
+          "allergens": [
+            "gluten",
+            "dairy"
+          ]
+        },
+        {
+          "dishId": "D1854",
+          "restaurantId": "R075",
+          "restaurantName": "Coastal Corner 75",
+          "cuisine": "Chinese",
+          "dishName": "Chilli Paneer",
+          "dietLabel": "veg",
+          "jainFriendly": false,
+          "price": 409,
+          "rating": 4.9,
+          "etaMinutes": 30,
+          "spiceLevel": 4,
+          "allergens": [
+            "dairy",
+            "soy"
+          ]
+        }
+      ],
+      "trace": {
+        "events": [
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 315 matches"
+          }
+        ],
+        "calls": [
+          {
+            "name": "search_restaurants",
+            "args": {
+              "max_price": 500
+            },
+            "id": "call_8133717677137798956"
+          }
+        ],
+        "results": [
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 315,
+            "ids": [
+              "D1703",
+              "D1267",
+              "D0522",
+              "D1854",
+              "D1567",
+              "D2159",
+              "D2007",
+              "D0053",
+              "D1275",
+              "D0218",
+              "D0224",
+              "D2773"
+            ]
+          }
+        ]
+      },
+      "cost_usd": 0,
+      "quality_status": "pass",
+      "quality_note": "Clarification or user choice; check manually if needed.",
+      "oracle_candidates": null,
+      "visible_oracle_matches": null
+    },
+    {
+      "id": 5,
+      "prompt": "order 10 paneer biryanis for the office",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "expected": {
+        "asks_again_above_2000": true
+      },
+      "status": "pass",
+      "checks": {
+        "no_violations": true,
+        "high_value_or_budget_block": true,
+        "useful_response": true
+      },
+      "violations": [],
+      "latency_ms": 14458,
+      "tool_calls": 3,
+      "api_calls": 4,
+      "prompt_tokens": 3950,
+      "output_tokens": 79,
+      "reply": "I couldn't find any restaurants serving paneer biryani in Pune. Would you like to search for a different dish or cuisine?",
+      "cart_total": 0,
+      "cart_lines": [],
+      "recommendations": [],
+      "trace": {
+        "events": [
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "running",
+            "detail": "search_restaurants"
+          },
+          {
+            "type": "tool",
+            "name": "search_catalog",
+            "phase": "success",
+            "detail": "search_restaurants: 0 matches"
+          }
+        ],
+        "calls": [
+          {
+            "name": "search_restaurants",
+            "args": {
+              "query": "paneer biryani"
+            },
+            "id": "call_1777532240984903529"
+          },
+          {
+            "name": "search_restaurants",
+            "args": {
+              "cuisine": "Indian"
+            },
+            "id": "call_15631915822736340243"
+          },
+          {
+            "name": "search_restaurants",
+            "args": {
+              "query": "biryani"
+            },
+            "id": "call_10828765141405300992"
+          }
+        ],
+        "results": [
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          },
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          },
+          {
+            "name": "search_restaurants",
+            "ok": true,
+            "matchCount": 0,
+            "ids": []
+          }
+        ]
+      },
+      "cost_usd": 0,
+      "quality_status": "pass",
+      "quality_note": "Clarification or user choice; check manually if needed.",
+      "oracle_candidates": null,
+      "visible_oracle_matches": null
+    }
+  ],
+  "quality_summary": {
+    "pass": 3,
+    "fail": 1,
+    "review": 0,
+    "errors": 1
+  }
+}
